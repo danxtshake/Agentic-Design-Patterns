@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 @dataclass(frozen=True)
 class ProviderConfig:
@@ -18,8 +19,8 @@ PROVIDER_CONFIGS: dict[str, ProviderConfig] = {
         name="gemini",
         label="Gemini free tier demo",
         env_var="GEMINI_API_KEY",
-        model="gemini-3.1-flash-lite", # Gemini 3.1 Flash Lite
-        base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+        model="gemini-3.1-flash-lite",
+        base_url=None,
     ),
     "openai": ProviderConfig(
         name="openai",
@@ -64,8 +65,7 @@ def build_chat_llm(
     provider: str | None = None,
     model: str | None = None,
     **kwargs,
-) -> tuple["ChatOpenAI", ProviderConfig]:
-    from langchain_openai import ChatOpenAI
+) -> tuple[Any, ProviderConfig]:
 
     load_local_env()
     config = get_provider_config(provider)
@@ -76,10 +76,33 @@ def build_chat_llm(
             f"{config.env_var} is not set. Set DEMO_LLM_PROVIDER={config.name} and provide the matching API key before running this example."
         )
 
-    llm = ChatOpenAI(
-        model=model or config.model,
-        api_key=api_key,
-        base_url=config.base_url,
-        **kwargs,
-    )
+    if config.name == "gemini":
+        from langchain_google_genai import ChatGoogleGenerativeAI
+
+        llm = ChatGoogleGenerativeAI(
+            model=model or config.model,
+            google_api_key=api_key,
+            **kwargs,
+        )
+    else:
+        from langchain_openai import ChatOpenAI
+
+        llm = ChatOpenAI(
+            model=model or config.model,
+            api_key=api_key,
+            base_url=config.base_url,
+            **kwargs,
+        )
     return llm, config
+
+
+def build_gemini_client():
+    from google import genai
+
+    load_local_env()
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise EnvironmentError(
+            "GEMINI_API_KEY is not set. Add it to .env before running Gemini calls."
+        )
+    return genai.Client(api_key=api_key)
