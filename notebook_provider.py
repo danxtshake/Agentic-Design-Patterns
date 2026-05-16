@@ -18,7 +18,7 @@ PROVIDER_CONFIGS: dict[str, ProviderConfig] = {
         name="gemini",
         label="Gemini free tier demo",
         env_var="GEMINI_API_KEY",
-        model="gemini-2.5-flash-lite", # Stable low-latency Gemini model
+        model="gemini-3.1-flash-lite", # Gemini 3.1 Flash Lite
         base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
     ),
     "openai": ProviderConfig(
