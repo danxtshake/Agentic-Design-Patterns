@@ -1,0 +1,7 @@
+-r requirements.txt
+
+# Local notebook execution / verification tooling
+ipykernel
+jupyter
+nbclient
+nbformat

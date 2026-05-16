@@ -1,0 +1,19 @@
+# Core notebook runtime dependencies, curated from actual imports in chapter_notebooks/
+crewai
+google-adk
+google-genai
+fastmcp
+langchain
+langchain-classic
+langchain-community
+langchain-core
+langchain-google-genai
+langchain-openai
+langgraph
+nest-asyncio
+openai
+openevolve
+pydantic
+python-dotenv
+requests
+weaviate-client

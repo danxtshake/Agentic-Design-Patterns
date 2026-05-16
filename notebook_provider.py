@@ -4,9 +4,6 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-from langchain_openai import ChatOpenAI
-
-
 @dataclass(frozen=True)
 class ProviderConfig:
     name: str
@@ -21,7 +18,7 @@ PROVIDER_CONFIGS: dict[str, ProviderConfig] = {
         name="gemini",
         label="Gemini free tier demo",
         env_var="GEMINI_API_KEY",
-        model="gemini-2.5-flash-lite",
+        model="gemini-2.5-flash-lite", # Stable low-latency Gemini model
         base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
     ),
     "openai": ProviderConfig(
@@ -67,7 +64,9 @@ def build_chat_llm(
     provider: str | None = None,
     model: str | None = None,
     **kwargs,
-) -> tuple[ChatOpenAI, ProviderConfig]:
+) -> tuple["ChatOpenAI", ProviderConfig]:
+    from langchain_openai import ChatOpenAI
+
     load_local_env()
     config = get_provider_config(provider)
     api_key = os.getenv(config.env_var)
