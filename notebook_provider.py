@@ -32,6 +32,17 @@ PROVIDER_CONFIGS: dict[str, ProviderConfig] = {
 }
 
 
+MODEL_ALIASES: dict[str, dict[str, str]] = {
+    "gemini": {
+        "default": PROVIDER_CONFIGS["gemini"].model,
+        "coding": "gemini-2.5-flash",
+    },
+    "openai": {
+        "default": PROVIDER_CONFIGS["openai"].model,
+    },
+}
+
+
 def load_local_env(start_dir: Path | None = None) -> Path | None:
     search_root = start_dir or Path.cwd()
     for directory in [search_root, *search_root.parents]:
@@ -59,6 +70,20 @@ def get_provider_config(provider: str | None = None) -> ProviderConfig:
             f"Unsupported DEMO_LLM_PROVIDER='{selected}'. Use one of: {supported}."
         )
     return config
+
+
+def get_model(provider: str | None = None, role: str = "default") -> str:
+    config = get_provider_config(provider)
+    normalized_role = role.strip().lower()
+    provider_models = MODEL_ALIASES.get(config.name, {})
+    model = provider_models.get(normalized_role)
+    if model is None:
+        supported = ", ".join(sorted(provider_models)) or "none"
+        raise ValueError(
+            f"Unsupported model role '{normalized_role}' for provider '{config.name}'. "
+            f"Use one of: {supported}."
+        )
+    return model
 
 
 def build_chat_llm(
