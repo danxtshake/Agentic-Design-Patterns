@@ -1,7 +1,7 @@
 -r requirements.txt
 
 # Local notebook execution / verification tooling
-ipykernel
+ipykernel>=6,<7
 jupyter
 nbclient
 nbformat
