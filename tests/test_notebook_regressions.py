@@ -21,7 +21,8 @@ def test_a2a_notebook_uses_provider_and_keeps_demo_metadata():
     assert "from notebook_provider import get_provider_config, load_local_env" in source
     assert "AgentSkill(" in source
     assert "AgentCard(" in source
-    assert "await main(host=\"localhost\", port=8000)" in source
+    assert "async def start_server_in_background" in source
+    assert "uvicorn.Server.serve()" in source or "await server.serve()" in source
     assert "asyncio.run(" not in source
 
 
