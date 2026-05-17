@@ -3,4 +3,5 @@ __pycache__/
 .venv/
 .venv-win/
 .ipynb_checkpoints/
-scripts/
+scripts/__pycache__/
+scripts/notebook-in-python/

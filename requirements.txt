@@ -1,6 +1,6 @@
 # Core notebook runtime dependencies, curated from actual imports in chapter_notebooks/
 crewai
-google-adk
+google-adk[a2a]
 google-genai
 fastmcp
 langchain
